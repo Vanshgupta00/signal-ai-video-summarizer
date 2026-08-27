@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGNAL — Video to Text, AI Summarization & Live Translation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="logo" id="navLogo" title="SIGNAL Dashboard">
+        <span class="logo-mark"><span></span><span></span><span></span><span></span><span></span></span>
+        SIGNAL
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-tab-btn active" data-view="view-dashboard">Dashboard</button>
+        <button class="nav-tab-btn" data-view="view-video">Video Transcriber</button>
+        <button class="nav-tab-btn" data-view="view-url">URL Transcriber</button>
+        <button class="nav-tab-btn" data-view="view-translator">Live Translator</button>
+        <button class="nav-tab-btn" data-view="view-history">History</button>
+        <button class="nav-tab-btn" data-view="view-settings">Settings & Viva</button>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme">
+          <span id="themeIcon">☀️</span> <span id="themeLabel" style="font-family:var(--f-mono); font-size:11px;">Light</span>
+        </button>
+        <button class="viva-btn" id="vivaGuideBtn" title="View System Architecture & Viva Notes">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Viva Guide
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-views">
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section class="view-section active" id="view-dashboard">
+      <div class="wrap">
+        <div class="dash-hero">
+          <div class="dash-hero-grid">
+            <div>
+              <div class="eyebrow">Academic Speech & AI System</div>
+              <h1>Watch less.<br>Read <em>more</em>.</h1>
+              <p class="lede">
+                High-performance video transcription, neural abstractive summarization, academic study notes, exam Q&A generator, and real-time multilingual translation — running directly on client hardware with zero cloud fees.
+              </p>
+              <div class="highlight-actions">
+                <button class="btn primary" id="dashStartBtn">Open Video Transcriber →</button>
+                <button class="btn ghost" id="dashLiveBtn">Live AI Translator</button>
+              </div>
+            </div>
+
+            <div class="wave-card">
+              <span class="scan-line"></span>
+              <div class="wave-head">
+                <span class="rec-dot"></span> SYSTEM PREVIEW
+                <span class="timecode" id="heroTimecode">00:00.0</span>
+              </div>
+              <div class="bars" id="heroBars"></div>
+              <div class="caption-line" id="heroCaption">&nbsp;</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-cards-grid">
+          <div class="action-card" data-launch="view-video">
+            <div class="action-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+            </div>
+            <h3>Video & Audio Transcriber</h3>
+            <p>Load local MP4, MKV, MP3, or WAV files, run in-browser Whisper ASR, extract sentence-synced transcripts, and generate AI summaries + Exam Q&A.</p>
+            <div class="card-cta">Launch Transcriber →</div>
+          </div>
+
+          <div class="action-card" data-launch="view-url">
+            <div class="action-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            </div>
+            <h3>Video URL Transcriber</h3>
+            <p>Embed public YouTube videos side-by-side with subtitles and transcripts for instant AI summary and study notes generation.</p>
+            <div class="card-cta">Open URL Ingestion →</div>
+          </div>
+
+          <div class="action-card" data-launch="view-translator">
+            <div class="action-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+            </div>
+            <h3>Live AI Translator</h3>
+            <p>Real-time speech-to-text with multi-target translation (Indian & International languages) and authentic Text-to-Speech playback.</p>
+            <div class="card-cta">Start Live Translation →</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: VIDEO & AUDIO TRANSCRIBER -->
+    <section class="view-section" id="view-video">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Local Media Workflow</div>
+          <h2>Video & Audio Transcriber</h2>
+          <p>Four streamlined steps from raw media container to AI synthesis, exam Q&A, and study notes.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="util-card">
+            <div class="util-head">
+              <span class="util-label">Step 1 · Media Ingestion</span>
+            </div>
+
+            <div class="dropzone" id="mediaDropzone">
+              <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <div class="dropzone-title">Choose or Drag & Drop Media File</div>
+              <div class="dropzone-hint">Processes locally in memory — zero server uploads</div>
+              <div class="dropzone-formats">
+                <span class="format-badge">MP4</span>
+                <span class="format-badge">WEBM</span>
+                <span class="format-badge">MOV</span>
+                <span class="format-badge">MKV</span>
+                <span class="format-badge">MP3</span>
+                <span class="format-badge">WAV</span>
+                <span class="format-badge">M4A</span>
+              </div>
+              <input type="file" accept="video/*,audio/*" id="videoFileInput" class="hidden-input">
+            </div>
+
+            <div class="file-meta-panel" id="fileMetaPanel">
+              <div class="file-info-group">
+                <div class="file-name-text" id="fileNameDisplay">sample_video.mp4</div>
+                <div class="file-size-duration" id="fileMetaDetails">Size: 14.2 MB • Duration: 02:45</div>
+              </div>
+              <button class="btn danger ghost small" id="removeFileBtn" title="Remove file">Remove</button>
+            </div>
+
+            <div class="player-container">
+              <video id="videoPlayer" class="video-player" controls preload="metadata"></video>
+              <div class="player-empty-state" id="playerEmptyState">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                <span>Media Player Ready — Load video or audio</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="util-card">
+            <div class="highlight-row">
+              <label class="util-label" style="margin-bottom: 8px;">Step 2 · Automatic Speech Recognition (ASR)</label>
+              <div class="highlight-actions">
+                <button class="btn primary" id="transcribeAudioBtn">Transcribe Media Audio</button>
+                <select class="lang-select" id="langSelect">
+                  <optgroup label="Primary Languages">
+                    <option value="en-US" selected>English (US)</option>
+                    <option value="hi-IN">Hindi (हिन्दी)</option>
+                    <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                    <option value="bn-IN">Bengali (বাংলা)</option>
+                    <option value="mr-IN">Marathi (मराठी)</option>
+                    <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                    <option value="ta-IN">Tamil (தமிழ்)</option>
+                    <option value="te-IN">Telugu (తెలుగు)</option>
+                  </optgroup>
+                  <optgroup label="International">
+                    <option value="es-ES">Spanish (Español)</option>
+                    <option value="fr-FR">French (Français)</option>
+                    <option value="de-DE">German (Deutsch)</option>
+                    <option value="ja-JP">Japanese (日本語)</option>
+                  </optgroup>
+                </select>
+                <input type="file" accept=".srt,.vtt,.txt" id="captionFileInput" class="hidden-input">
+                <label for="captionFileInput" class="btn ghost small">Upload .SRT / .VTT</label>
+              </div>
+              <span class="demo-disclaimer" id="asrStatus">
+                Runs an in-browser Whisper-tiny speech recognition model directly on the audio track (~75MB downloaded once, cached in browser) — 100% private.
+              </span>
+              
+              <div class="progress-container" id="asrProgressContainer">
+                <div class="progress-track">
+                  <div class="progress-fill" id="asrProgressFill"></div>
+                </div>
+                <div class="progress-text" id="asrProgressText">
+                  <span>Loading Model...</span><span>0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="transcript-header">
+              <label class="util-label">Step 3 · Transcript Workspace</label>
+              <div class="transcript-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" class="transcript-search-input" id="transcriptSearchInput" placeholder="Search keywords...">
+              </div>
+            </div>
+
+            <textarea id="transcriptArea" class="paste-textarea" rows="7" placeholder="Transcript text appears here — automatically populated from media audio, uploaded captions, or pasted text."></textarea>
+
+            <div class="timestamps-container" id="timestampsContainer">
+              <div class="timestamps-title">Interactive Subtitle Timestamps (Click to seek video)</div>
+              <div class="timestamps-list" id="timestampsList"></div>
+            </div>
+
+            <div class="stat-row">
+              <span>Words: <strong id="wordCount">0</strong></span>
+              <span>Characters: <strong id="charCount">0</strong></span>
+              <span>Est. Speech Time: <strong id="readTime">00:00</strong></span>
+            </div>
+
+            <div class="summary-toolbar">
+              <div class="toolbar-group">
+                <span class="toolbar-label">Length:</span>
+                <select class="lang-select" id="summaryLengthSelect">
+                  <option value="concise">Concise (~25%)</option>
+                  <option value="balanced" selected>Balanced (~45%)</option>
+                  <option value="detailed">Detailed (~60%)</option>
+                </select>
+              </div>
+              <div class="toolbar-group">
+                <span class="toolbar-label">Format:</span>
+                <select class="lang-select" id="summaryFormatSelect">
+                  <option value="bullet" selected>Bullet Points</option>
+                  <option value="overview">Executive Brief</option>
+                  <option value="study">Viva / Exam Notes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="action-controls-row">
+              <button class="btn primary" id="aiSummarizeBtn">AI Summary (T5 Model)</button>
+              <button class="btn secondary" id="summarizeBtn">Quick Summary</button>
+              <button class="btn ghost small" id="studyNotesBtn">Study Notes</button>
+              <button class="btn ghost small" id="examQnaBtn" style="border-color:var(--amber); color:var(--amber);">📝 2/5/10 Mark Q&As</button>
+              <button class="btn ghost small" id="openAiAssistantBtn" style="border-color:var(--teal); color:var(--teal);">🤖 AI Assistant</button>
+              <button class="btn ghost small" id="downloadStudyPackBtn" title="Download complete study pack txt">📥 Download Study Pack</button>
+              <button class="btn danger small" id="clearAllBtn">Clear All</button>
+            </div>
+
+            <span class="demo-disclaimer" id="aiSummaryStatus">
+              AI summary writes an abstractive summary using an in-browser T5 model (~60MB). Quick summary is instant NLP.
+            </span>
+
+            <div class="progress-container" id="summaryProgressContainer">
+              <div class="progress-track">
+                <div class="progress-fill" id="summaryProgressFill"></div>
+              </div>
+              <div class="progress-text" id="summaryProgressText">
+                <span>Generating AI Summary...</span><span>0%</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="summary-card" id="summaryBox"></div>
+        <div class="summary-card" id="examQnaBox"></div>
+
+        <div class="summary-card" id="aiAssistantBox">
+          <div class="summary-header-row">
+            <div class="summary-title-group">
+              <h4>🤖 AI Student Assistant</h4>
+              <span class="summary-type-tag">Lecture Context Grounded Q&A</span>
+            </div>
+            <div class="summary-actions-suite">
+              <button class="btn ghost small" id="clearAiChatBtn">Clear Chat</button>
+              <button class="btn ghost small" id="copyAiAnswerBtn">Copy Last Answer</button>
+            </div>
+          </div>
+
+          <div class="ai-assistant-intro">
+            Ask any question about the current lecture. The AI uses the lecture transcript context to answer your doubts in English, Hindi/Hinglish, or your selected target language!
+          </div>
+
+          <div class="ai-prompt-chips">
+            <button class="chip-btn" data-prompt="What are the main topics discussed in this lecture?">📌 Main Topics</button>
+            <button class="chip-btn" data-prompt="Explain the core concept simply with an example.">💡 Explain Simply</button>
+            <button class="chip-btn" data-prompt="Give me a 2-mark short answer on the main topic.">📝 2-Mark Answer</button>
+            <button class="chip-btn" data-prompt="Give me a 5-mark structured exam answer.">📝 5-Mark Answer</button>
+            <button class="chip-btn" data-prompt="Give me a 10-mark detailed essay answer.">📝 10-Mark Answer</button>
+            <button class="chip-btn" data-prompt="इस लेक्चर का मुख्य उद्देश्य हिंदी में समझाइए।">🇮🇳 Explain in Hindi</button>
+          </div>
+
+          <div class="ai-chat-history" id="aiChatHistory">
+            <div class="ai-chat-msg system">
+              Hello! I'm your AI Lecture Study Assistant. Ask me anything about this lecture transcript!
+            </div>
+          </div>
+
+          <div class="ai-chat-input-row">
+            <input type="text" id="aiQuestionInput" class="ai-input-field" placeholder="Type your question here (e.g. 'What is a loop?', 'Loop kya hota hai?')...">
+            <button class="btn primary" id="sendAiQuestionBtn">Ask AI →</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 3: URL TRANSCRIBER -->
+    <section class="view-section" id="view-url">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Web Media Ingestion</div>
+          <h2>Video URL Transcriber & Subtitle Summarizer</h2>
+          <p>Paste any YouTube lecture link to auto-generate AI summaries, study notes, and 2/5/10-mark exam questions.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="util-card">
+            <div class="util-head">
+              <span class="util-label">1 · URL Video Ingestion</span>
+            </div>
+
+            <div class="highlight-actions" style="margin-bottom:14px;">
+              <input type="text" id="videoUrlInput" class="lang-select" style="flex:1;" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
+              <button class="btn primary" id="detectUrlBtn">Load Video</button>
+            </div>
+
+            <div class="youtube-container" id="youtubeContainer">
+              <iframe id="youtubeIframe" src="" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </div>
+
+            <div class="demo-disclaimer" style="line-height:1.6;" id="urlStatusNotice">
+              <strong>Technical Notice:</strong> Paste any YouTube lecture link above and click <strong>LOAD VIDEO</strong>. The system automatically fetches public subtitles and generates complete lecture summaries & 2/5/10-mark Q&As!
+            </div>
+          </div>
+
+          <div class="util-card">
+            <div class="util-head">
+              <span class="util-label">2 · Output Settings & AI Controls</span>
+            </div>
+
+            <div class="summary-toolbar" style="margin-top:0; margin-bottom:14px;">
+              <div class="toolbar-group" style="width:100%;">
+                <span class="toolbar-label">Output Language:</span>
+                <select class="lang-select" id="urlLangSelect" style="flex:1;">
+                  <option value="en" selected>English (US)</option>
+                  <option value="hi">Hindi (हिन्दी)</option>
+                  <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                  <option value="bn">Bengali (বাংলা)</option>
+                  <option value="mr">Marathi (मराठी)</option>
+                  <option value="gu">Gujarati (ગુજરાતી)</option>
+                  <option value="es">Spanish (Español)</option>
+                  <option value="fr">French (Français)</option>
+                  <option value="de">German (Deutsch)</option>
+                  <option value="ja">Japanese (日本語)</option>
+                </select>
+              </div>
+            </div>
+
+            <textarea id="urlTranscriptArea" class="hidden-input"></textarea>
+
+            <div class="stat-row" style="margin-bottom:16px;">
+              <span>Fetched Words: <strong id="urlWordCount">0</strong></span>
+            </div>
+
+            <div class="action-controls-row">
+              <button class="btn primary" id="urlAiSummarizeBtn">AI Summary</button>
+              <button class="btn secondary" id="urlQuickSummarizeBtn">Quick Summary</button>
+              <button class="btn ghost small" id="urlStudyNotesBtn">Study Notes</button>
+              <button class="btn ghost small" id="urlExamQnaBtn" style="border-color:var(--amber); color:var(--amber);">📝 2/5/10 Mark Q&As</button>
+              <button class="btn ghost small" id="urlDownloadStudyPackBtn">📥 Download Pack</button>
+              <button class="btn danger small" id="urlClearBtn">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-card" id="urlSummaryBox"></div>
+        <div class="summary-card" id="urlExamQnaBox"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: LIVE AI TRANSLATOR -->
+    <section class="view-section" id="view-translator">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Real-Time Speech Translation</div>
+          <h2>Live AI Microphone Translator</h2>
+          <p>Continuous speech recognition with multi-target translation across Indian and International languages.</p>
+        </div>
+
+        <div class="translator-controls-bar">
+          <div class="highlight-actions">
+            <label class="toolbar-label">Source Language:</label>
+            <select class="lang-select" id="transSourceLang">
+              <optgroup label="INDIAN LANGUAGES">
+                <option value="hi" selected>Hindi (हिन्दी)</option>
+                <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                <option value="bn">Bengali (বাংলা)</option>
+                <option value="mr">Marathi (मराठी)</option>
+                <option value="gu">Gujarati (ગુજરાતી)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="kn">Kannada (<ctrl42>ಕನ್ನಡ)</option>
+                <option value="ml">Malayalam (മലയാളം)</option>
+                <option value="or">Odia (ଓଡ଼ିଆ)</option>
+                <option value="ur">Urdu (اردو)</option>
+                <option value="ne">Nepali (नेपाली)</option>
+              </optgroup>
+              <optgroup label="INTERNATIONAL LANGUAGES">
+                <option value="en">English (US)</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+                <option value="de">German (Deutsch)</option>
+                <option value="ja">Japanese (日本語)</option>
+                <option value="ko">Korean (한국어)</option>
+                <option value="zh">Chinese (中文)</option>
+                <option value="pt">Portuguese (Português)</option>
+                <option value="it">Italian (Italiano)</option>
+                <option value="ru">Russian (Русский)</option>
+                <option value="ar">Arabic (العربية)</option>
+              </optgroup>
+            </select>
+
+            <label class="toolbar-label" style="margin-left:8px;">Target Language:</label>
+            <select class="lang-select" id="transTargetLang">
+              <optgroup label="INDIAN LANGUAGES">
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                <option value="bn">Bengali (বাংলা)</option>
+                <option value="mr">Marathi (मराठी)</option>
+                <option value="gu">Gujarati (ગુજરાતી)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                <option value="ml">Malayalam (മലയാളം)</option>
+                <option value="ur">Urdu (اردو)</option>
+              </optgroup>
+              <optgroup label="INTERNATIONAL LANGUAGES">
+                <option value="en" selected>English (US)</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+                <option value="de">German (Deutsch)</option>
+                <option value="ja">Japanese (日本語)</option>
+                <option value="ko">Korean (한국어)</option>
+                <option value="zh">Chinese (中文)</option>
+                <option value="pt">Portuguese (Português)</option>
+                <option value="it">Italian (Italiano)</option>
+                <option value="ru">Russian (Русский)</option>
+                <option value="ar">Arabic (العربية)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="highlight-actions">
+            <button class="btn primary" id="startTransMicBtn">Start Listening</button>
+            <button class="btn danger small" id="clearTransBtn">Clear All</button>
+          </div>
+        </div>
+
+        <div class="translator-container">
+          <div class="translator-card">
+            <div class="util-head">
+              <span class="util-label">Source Speech Input</span>
+              <span class="timecode" id="transTimecode">00:00.0</span>
+            </div>
+
+            <div class="wave-card" id="transWaveCard" style="margin-bottom:14px;">
+              <span class="scan-line"></span>
+              <div class="wave-head">
+                <span class="rec-dot" id="transDot" style="opacity:0.25; animation:none;"></span>
+                <span id="transMicStatus">MIC READY</span>
+              </div>
+              <div class="bars medium" id="transBars"></div>
+            </div>
+
+            <div class="trans-lang-tag">
+              <span>Recognized Source Text</span>
+              <button class="btn ghost small" id="copySourceTextBtn">Copy</button>
+            </div>
+            <div class="translation-result-pane" id="sourceSpeechOutput">Listening will begin when you press "Start Listening"...</div>
+          </div>
+
+          <div class="translator-card">
+            <div class="util-head">
+              <span class="util-label">Real-Time Translated Output</span>
+            </div>
+
+            <div class="translation-card-item">
+              <div class="trans-lang-tag">
+                <span id="targetLangLabel1">Target Translation (English (US))</span>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn ghost small" id="speakTarget1Btn">🔊 Speak</button>
+                  <button class="btn ghost small" id="copyTarget1Btn">Copy</button>
+                </div>
+              </div>
+              <div class="trans-text-box" id="targetOutput1">Translated text will appear here automatically in real time.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: HISTORY -->
+    <section class="view-section" id="view-history">
+      <div class="wrap">
+        <div class="history-header-row">
+          <div>
+            <div class="eyebrow">Local Storage System</div>
+            <h2>Transcripts & Session History</h2>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <input type="text" class="history-search-input" id="historySearchInput" placeholder="Search saved sessions...">
+            <button class="btn danger small" id="clearAllHistoryBtn">Clear History</button>
+          </div>
+        </div>
+
+        <div class="history-list" id="historyListContainer">
+          <div class="empty-history-state">No saved transcription sessions found in local storage. Complete a transcription to see it here!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: SETTINGS -->
+    <section class="view-section" id="view-settings">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">System Architecture & Preferences</div>
+          <h2>Settings & BCA Viva Notes</h2>
+          <p>Application preferences, model caching status, and examination defense documentation.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="util-card">
+            <div class="util-head">
+              <span class="util-label">Theme & Model Cache Inspector</span>
+            </div>
+
+            <div class="modal-section">
+              <h4>Visual Theme Mode</h4>
+              <p>Switch between the signature Ink/Amber Dark Theme and high-contrast Academic Light Theme.</p>
+              <div class="highlight-actions" style="margin-top:10px;">
+                <button class="btn secondary small" id="setDarkThemeBtn">Dark Theme</button>
+                <button class="btn ghost small" id="setLightThemeBtn">Light Theme</button>
+              </div>
+            </div>
+
+            <div class="modal-section" style="margin-top:20px;">
+              <h4>In-Browser Neural Models Cache</h4>
+              <p>Transformers.js downloads quantized ONNX models from HuggingFace CDN once and stores them in browser IndexedDB.</p>
+              <table class="modal-table">
+                <tr><th>Model Name</th><th>Purpose</th><th>Size (Quantized)</th></tr>
+                <tr><td><code>Xenova/whisper-tiny</code></td><td>Speech Recognition (ASR)</td><td>~75 MB</td></tr>
+                <tr><td><code>Xenova/t5-small</code></td><td>Abstractive Summarization</td><td>~60 MB</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="util-card">
+            <div class="util-head">
+              <span class="util-label">BCA Viva Defense Q&A</span>
+            </div>
+
+            <div class="modal-section">
+              <h4>Key Examination Questions</h4>
+              <ul>
+                <li><strong>Q: Why is client-side processing superior for this project?</strong><br>
+                <em>A: It eliminates recurring cloud GPU server costs, maintains 100% user data privacy, and enables offline resilience once weights are cached.</em></li>
+                <li><strong>Q: What is the difference between Extractive & Abstractive Summarization?</strong><br>
+                <em>A: Extractive uses statistical TF-IDF frequency scoring to select existing sentences. Abstractive uses a neural sequence-to-sequence model (T5) to generate new, concise summary sentences.</em></li>
+                <li><strong>Q: How does the Live Translator operate?</strong><br>
+                <em>A: Speech is captured via Web Speech API, translated via open REST translation endpoints, and vocalized via the browser's native SpeechSynthesis Text-to-Speech engine.</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VIVA MODAL -->
+  <div class="modal-overlay" id="vivaModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="vivaModalClose">✕</button>
+      <h3 class="modal-title">BCA Project Architecture & Viva Guide</h3>
+      <div class="modal-subtitle">Video-to-Text & AI Summarization Web Application • 2nd Year Academic Project</div>
+      
+      <div class="modal-section">
+        <h4>1. Technology Stack Breakdown</h4>
+        <table class="modal-table">
+          <tr><th>Layer</th><th>Technology Used</th><th>Purpose</th></tr>
+          <tr><td>Frontend UI</td><td>HTML5 Semantic + CSS3 Flex/Grid + ES6 Modules</td><td>Responsive, modern academic interface</td></tr>
+          <tr><td>Audio Resampling</td><td>Web Audio API (OfflineAudioContext)</td><td>Extracts & resamples audio to 16kHz mono PCM</td></tr>
+          <tr><td>Speech-to-Text</td><td>Transformers.js (Whisper-tiny) + Web Speech API</td><td>In-browser neural speech recognition + live mic</td></tr>
+          <tr><td>NLP Extractive</td><td>Statistical TF-IDF Term-Frequency Algorithm</td><td>Instant non-stopword sentence scoring (Unicode/Hindi)</td></tr>
+          <tr><td>NLP Abstractive</td><td>Transformers.js (T5-small Seq2Seq)</td><td>Abstractive generative summarization</td></tr>
+          <tr><td>Live Translation</td><td>Open Translation API + SpeechSynthesis TTS</td><td>Real-time speech translation and vocalization</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="logo">
+          <span class="logo-mark"><span></span><span></span><span></span><span></span><span></span></span>
+          SIGNAL
+        </div>
+        <p class="footer-tag">A video is a time commitment. A summary is a preview.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>Video to Text & AI Summarization System</span>
+        <span>100% Client-Side In-Browser AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
